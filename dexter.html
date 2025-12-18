@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космический Кликер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a40);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #00f7ff;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00f7ff, #00ffaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            margin-bottom: 20px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(20, 20, 60, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 200px;
+            text-align: center;
+            border: 1px solid #4444ff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #00ffaa;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+        }
+
+        .main-game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .clicker-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 10, 40, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #ff00aa;
+            box-shadow: 0 0 20px rgba(255, 0, 170, 0.3);
+        }
+
+        .clicker-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff00aa;
+        }
+
+        .click-button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00aa, #ff5500);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 10px 30px rgba(255, 0, 170, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .click-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 0, 170, 0.7);
+        }
+
+        .click-button::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, #ff00aa, #ff5500, #ff00aa);
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        .click-per-second {
+            font-size: 1.2rem;
+            color: #00ffaa;
+            margin-top: 10px;
+        }
+
+        .upgrades-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(10, 10, 40, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #00ffaa;
+            box-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #00ffaa;
+            text-align: center;
+        }
+
+        .upgrades-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .upgrade-card {
+            background: rgba(30, 30, 80, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #4444ff;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upgrade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(68, 68, 255, 0.3);
+            border-color: #00f7ff;
+        }
+
+        .upgrade-card.unlocked {
+            border-color: #00ffaa;
+        }
+
+        .upgrade-card.locked {
+            opacity: 0.7;
+            filter: grayscale(0.5);
+        }
+
+        .upgrade-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .upgrade-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #00f7ff;
+        }
+
+        .upgrade-level {
+            background: rgba(0, 255, 170, 0.2);
+            color: #00ffaa;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .upgrade-description {
+            color: #a0a0ff;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .upgrade-cost {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #4444ff;
+        }
+
+        .cost-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffaa00;
+        }
+
+        .buy-button {
+            background: linear-gradient(90deg, #ff5500, #ffaa00);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .buy-button:hover:not(:disabled) {
+            background: linear-gradient(90deg, #ffaa00, #ff5500);
+            transform: scale(1.05);
+        }
+
+        .buy-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .achievements-section {
+            background: rgba(10, 10, 40, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid #ffaa00;
+            box-shadow: 0 0 20px rgba(255, 170, 0, 0.3);
+        }
+
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .achievement-card {
+            background: rgba(30, 30, 80, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #4444ff;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.unlocked {
+            border-color: #ffaa00;
+            background: rgba(40, 30, 60, 0.9);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffaa00;
+        }
+
+        .achievement-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffaa00;
+        }
+
+        .achievement-desc {
+            color: #a0a0ff;
+            font-size: 0.9rem;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 247, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .click-effect {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ffaa;
+            animation: floatUp 1s forwards;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(1.5);
+            }
+        }
+
+        .save-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 170, 0.9);
+            color: #0a0a2a;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.5s;
+            z-index: 1000;
+        }
+
+        .save-notification.show {
+            transform: translateX(0);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-button {
+            background: rgba(30, 30, 80, 0.9);
+            border: 2px solid #4444ff;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-button:hover {
+            background: rgba(68, 68, 255, 0.3);
+            border-color: #00f7ff;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #a0a0ff;
+            font-size: 0.9rem;
+            border-top: 1px solid #4444ff;
+        }
+
+        @media (max-width: 768px) {
+            .main-game-area {
+                flex-direction: column;
+            }
+            
+            .click-button {
+                width: 150px;
+                height: 150px;
+                font-size: 1.4rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .upgrades-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1>КОСМИЧЕСКИЙ КЛИКЕР</h1>
+            <p class="subtitle">Кликай, улучшай, достигай космических высот!</p>
+        </header>
+        
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3><i class="fas fa-coins"></i> Космическая Энергия</h3>
+                <div class="stat-value" id="energy">0</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-tachometer-alt"></i> Энергия/сек</h3>
+                <div class="stat-value" id="energyPerSecond">0</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-mouse-pointer"></i> Кликов/сек</h3>
+                <div class="stat-value" id="clicksPerSecond">0</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-rocket"></i> Уровень</h3>
+                <div class="stat-value" id="level">1</div>
+            </div>
+        </div>
+        
+        <div class="main-game-area">
+            <div class="clicker-section">
+                <h2 class="clicker-title">ГЕНЕРАТОР ЭНЕРГИИ</h2>
+                <button class="click-button" id="clickButton">
+                    <div>
+                        <div>КЛИКАЙ!</div>
+                        <div style="font-size: 1rem; margin-top: 5px;">+<span id="clickValue">1</span> энергии</div>
+                    </div>
+                </button>
+                <div class="click-per-second" id="totalCps">Общая энергия/сек: 0</div>
+            </div>
+            
+            <div class="upgrades-section">
+                <h2 class="section-title">УЛУЧШЕНИЯ</h2>
+                <div class="upgrades-container" id="upgradesContainer">
+                    <!-- Upgrades will be generated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="achievements-section">
+            <h2 class="section-title">ДОСТИЖЕНИЯ</h2>
+            <div class="achievements-container" id="achievementsContainer">
+                <!-- Achievements will be generated here -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-button" id="saveButton">
+                <i class="fas fa-save"></i> Сохранить игру
+            </button>
+            <button class="control-button" id="loadButton">
+                <i class="fas fa-download"></i> Загрузить игру
+            </button>
+            <button class="control-button" id="resetButton">
+                <i class="fas fa-redo"></i> Новая игра
+            </button>
+            <button class="control-button" id="prestigeButton">
+                <i class="fas fa-star"></i> Престиж (0)
+            </button>
+        </div>
+    </div>
+    
+    <div class="save-notification" id="saveNotification">
+        Игра сохранена!
+    </div>
+    
+    <footer>
+        <p>Космический Кликер © 2023 | Создано с любовью к кликерам</p>
+        <p>Игра сохраняется автоматически каждые 30 секунд</p>
+    </footer>
+
+    <script>
+        // Game State
+        const gameState = {
+            energy: 0,
+            energyPerSecond: 0,
+            totalClicks: 0,
+            totalEnergyEarned: 0,
+            level: 1,
+            experience: 0,
+            upgrades: {},
+            achievements: {},
+            lastSave: Date.now(),
+            prestige: 0,
+            prestigePoints: 0
+        };
+
+        // Upgrades Data
+        const upgradesData = [
+            {
+                id: 'solarPanel',
+                name: 'Солнечная Панель',
+                description: 'Пассивно генерирует 0.2 энергии в секунду',
+                baseCost: 10,
+                costMultiplier: 1.15,
+                baseValue: 0.2,
+                type: 'passive',
+                icon: 'fa-solar-panel'
+            },
+            {
+                id: 'clickBoost',
+                name: 'Усилитель Клика',
+                description: 'Увеличивает энергию за клик на 0.5',
+                baseCost: 50,
+                costMultiplier: 1.3,
+                baseValue: 0.5,
+                type: 'click',
+                icon: 'fa-mouse-pointer'
+            },
+            {
+                id: 'fusionReactor',
+                name: 'Термоядерный Реактор',
+                description: 'Пассивно генерирует 1 энергию в секунду',
+                baseCost: 200,
+                costMultiplier: 1.2,
+                baseValue: 1,
+                type: 'passive',
+                icon: 'fa-atom',
+                requires: 'solarPanel'
+            },
+            {
+                id: 'quantumComputer',
+                name: 'Квантовый Компьютер',
+                description: 'Увеличивает эффективность всех улучшений на 10%',
+                baseCost: 1000,
+                costMultiplier: 1.4,
+                baseValue: 0.1,
+                type: 'multiplier',
+                icon: 'fa-microchip'
+            },
+            {
+                id: 'dysonSphere',
+                name: 'Сфера Дайсона',
+                description: 'Пассивно генерирует 5 энергии в секунду',
+                baseCost: 5000,
+                costMultiplier: 1.25,
+                baseValue: 5,
+                type: 'passive',
+                icon: 'fa-sun',
+                requires: 'fusionReactor'
+            },
+            {
+                id: 'timeWarp',
+                name: 'Искривление Времени',
+                description: 'Увеличивает всю производительность на 25%',
+                baseCost: 25000,
+                costMultiplier: 1.5,
+                baseValue: 0.25,
+                type: 'multiplier',
+                icon: 'fa-clock'
+            },
+            {
+                id: 'blackHoleGenerator',
+                name: 'Генератор Черной Дыры',
+                description: 'Пассивно генерирует 25 энергии в секунду',
+                baseCost: 100000,
+                costMultiplier: 1.3,
+                baseValue: 25,
+                type: 'passive',
+                icon: 'fa-circle',
+                requires: 'dysonSphere'
+            },
+            {
+                id: 'multiversePortal',
+                name: 'Портал в Мультивселенную',
+                description: 'Увеличивает всю производительность на 50%',
+                baseCost: 500000,
+                costMultiplier: 1.6,
+                baseValue: 0.5,
+                type: 'multiplier',
+                icon: 'fa-door-open'
+            }
+        ];
+
+        // Achievements Data
+        const achievementsData = [
+            {
+                id: 'firstClick',
+                name: 'Первый Шаг',
+                description: 'Совершите первый клик',
+                icon: 'fa-star',
+                target: 1,
+                type: 'clicks'
+            },
+            {
+                id: 'hundredClicks',
+                name: 'Стратег',
+                description: 'Совершите 100 кликов',
+                icon: 'fa-trophy',
+                target: 100,
+                type: 'clicks'
+            },
+            {
+                id: 'thousandClicks',
+                name: 'Ветеран',
+                description: 'Совершите 1000 кликов',
+                icon: 'fa-crown',
+                target: 1000,
+                type: 'clicks'
+            },
+            {
+                id: 'firstUpgrade',
+                name: 'Технолог',
+                description: 'Купите первое улучшение',
+                icon: 'fa-tools',
+                target: 1,
+                type: 'upgrades'
+            },
+            {
+                id: 'energyMillion',
+                name: 'Энергетик',
+                description: 'Накопите 1,000,000 энергии',
+                icon: 'fa-bolt',
+                target: 1000000,
+                type: 'energy'
+            },
+            {
+                id: 'prestigeMaster',
+                name: 'Мастер Престижа',
+                description: 'Достигните 10 уровня престижа',
+                icon: 'fa-infinity',
+                target: 10,
+                type: 'prestige'
+            }
+        ];
+
+        // DOM Elements
+        const energyElement = document.getElementById('energy');
+        const energyPerSecondElement = document.getElementById('energyPerSecond');
+        const clicksPerSecondElement = document.getElementById('clicksPerSecond');
+        const levelElement = document.getElementById('level');
+        const clickButton = document.getElementById('clickButton');
+        const clickValueElement = document.getElementById('clickValue');
+        const totalCpsElement = document.getElementById('totalCps');
+        const upgradesContainer = document.getElementById('upgradesContainer');
+        const achievementsContainer = document.getElementById('achievementsContainer');
+        const saveButton = document.getElementById('saveButton');
+        const loadButton = document.getElementById('loadButton');
+        const resetButton = document.getElementById('resetButton');
+        const prestigeButton = document.getElementById('prestigeButton');
+        const saveNotification = document.getElementById('saveNotification');
+        const particlesContainer = document.getElementById('particles');
+
+        // Game Variables
+        let clickValue = 1;
+        let clickMultiplier = 1;
+        let passiveMultiplier = 1;
+        let lastClickTime = Date.now();
+        let clicksInLastSecond = 0;
+        let cpsUpdateInterval;
+        let particles = [];
+        let clickEffects = [];
+
+        // Initialize Game
+        function initGame() {
+            loadGame();
+            setupEventListeners();
+            generateParticles();
+            renderUpgrades();
+            renderAchievements();
+            updateUI();
+            startGameLoop();
+            startCpsCounter();
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            clickButton.addEventListener('click', handleClick);
+            saveButton.addEventListener('click', saveGameWithNotification);
+            loadButton.addEventListener('click', loadGameWithNotification);
+            resetButton.addEventListener('click', resetGame);
+            prestigeButton.addEventListener('click', handlePrestige);
+            
+            // Auto-save every 30 seconds
+            setInterval(saveGame, 30000);
+            
+            // Save on page unload
+            window.addEventListener('beforeunload', saveGame);
+        }
+
+        // Handle Click
+        function handleClick(event) {
+            const rect = clickButton.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            // Add energy
+            const energyGained = clickValue * clickMultiplier;
+            gameState.energy += energyGained;
+            gameState.totalClicks++;
+            gameState.totalEnergyEarned += energyGained;
+            
+            // Update click tracking
+            clicksInLastSecond++;
+            lastClickTime = Date.now();
+            
+            // Create click effect
+            createClickEffect(x, y, `+${formatNumber(energyGained)}`);
+            
+            // Check achievements
+            checkAchievements();
+            
+            // Update UI
+            updateUI();
+            
+            // Add visual feedback
+            clickButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                clickButton.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Create Click Effect
+        function createClickEffect(x, y, text) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.textContent = text;
+            effect.style.left = `${x}px`;
+            effect.style.top = `${y}px`;
+            
+            clickButton.appendChild(effect);
+            clickEffects.push(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+                clickEffects = clickEffects.filter(e => e !== effect);
+            }, 1000);
+        }
+
+        // Calculate Energy Per Second
+        function calculateEnergyPerSecond() {
+            let eps = 0;
+            let multiplier = 1;
+            
+            // Calculate base EPS from passive upgrades
+            for (const upgradeId in gameState.upgrades) {
+                const upgrade = upgradesData.find(u => u.id === upgradeId);
+                const level = gameState.upgrades[upgradeId];
+                
+                if (upgrade && upgrade.type === 'passive') {
+                    eps += upgrade.baseValue * level;
+                } else if (upgrade && upgrade.type === 'multiplier') {
+                    multiplier += upgrade.baseValue * level;
+                }
+            }
+            
+            // Apply multipliers
+            eps *= passiveMultiplier * multiplier;
+            
+            // Apply prestige bonus
+            if (gameState.prestige > 0) {
+                eps *= (1 + gameState.prestige * 0.1);
+            }
+            
+            return eps;
+        }
+
+        // Calculate Click Value
+        function calculateClickValue() {
+            let baseClickValue = 1;
+            let multiplier = 1;
+            
+            // Calculate base click value from click upgrades
+            for (const upgradeId in gameState.upgrades) {
+                const upgrade = upgradesData.find(u => u.id === upgradeId);
+                const level = gameState.upgrades[upgradeId];
+                
+                if (upgrade && upgrade.type === 'click') {
+                    baseClickValue += upgrade.baseValue * level;
+                } else if (upgrade && upgrade.type === 'multiplier') {
+                    multiplier += upgrade.baseValue * level;
+                }
+            }
+            
+            // Apply multipliers
+            clickMultiplier = passiveMultiplier * multiplier;
+            
+            // Apply prestige bonus
+            if (gameState.prestige > 0) {
+                clickMultiplier *= (1 + gameState.prestige * 0.1);
+            }
+            
+            return baseClickValue * clickMultiplier;
+        }
+
+        // Buy Upgrade
+        function buyUpgrade(upgradeId) {
+            const upgrade = upgradesData.find(u => u.id === upgradeId);
+            if (!upgrade) return;
+            
+            const currentLevel = gameState.upgrades[upgradeId] || 0;
+            const cost = Math.floor(upgrade.baseCost * Math.pow(upgrade.costMultiplier, currentLevel));
+            
+            // Check requirements
+            if (upgrade.requires && (!gameState.upgrades[upgrade.requires] || gameState.upgrades[upgrade.requires] === 0)) {
+                showNotification(`Требуется улучшение: ${upgradesData.find(u => u.id === upgrade.requires).name}`);
+                return;
+            }
+            
+            // Check if player has enough energy
+            if (gameState.energy >= cost) {
+                gameState.energy -= cost;
+                gameState.upgrades[upgradeId] = (gameState.upgrades[upgradeId] || 0) + 1;
+                
+                // Recalculate values
+                clickValue = calculateClickValue();
+                gameState.energyPerSecond = calculateEnergyPerSecond();
+                
+                // Check achievements
+                checkAchievements();
+                
+                // Update UI
+                updateUI();
+                renderUpgrades();
+                
+                // Visual feedback
+                showNotification(`Улучшение куплено: ${upgrade.name} Ур. ${gameState.upgrades[upgradeId]}`);
+            } else {
+                showNotification('Недостаточно энергии!');
+            }
+        }
+
+        // Check Achievements
+        function checkAchievements() {
+            let newAchievements = false;
+            
+            achievementsData.forEach(achievement => {
+                if (gameState.achievements[achievement.id]) return;
+                
+                let unlocked = false;
+                
+                switch (achievement.type) {
+                    case 'clicks':
+                        unlocked = gameState.totalClicks >= achievement.target;
+                        break;
+                    case 'upgrades':
+                        const totalUpgrades = Object.values(gameState.upgrades).reduce((a, b) => a + b, 0);
+                        unlocked = totalUpgrades >= achievement.target;
+                        break;
+                    case 'energy':
+                        unlocked = gameState.totalEnergyEarned >= achievement.target;
+                        break;
+                    case 'prestige':
+                        unlocked = gameState.prestige >= achievement.target;
+                        break;
+                }
+                
+                if (unlocked) {
+                    gameState.achievements[achievement.id] = true;
+                    newAchievements = true;
+                    showNotification(`Достижение разблокировано: ${achievement.name}!`);
+                }
+            });
+            
+            if (newAchievements) {
+                renderAchievements();
+            }
+        }
+
+        // Handle Prestige
+        function handlePrestige() {
+            const prestigeRequirement = Math.pow(10, 6 + gameState.prestige);
+            
+            if (gameState.totalEnergyEarned >= prestigeRequirement) {
+                if (confirm(`Престиж сбросит ваш прогресс, но даст постоянный бонус ${10 + gameState.prestige * 5}% к производительности. Продолжить?`)) {
+                    gameState.prestige++;
+                    gameState.prestigePoints += 1 + Math.floor(gameState.prestige / 5);
+                    
+                    // Reset game state
+                    gameState.energy = 0;
+                    gameState.upgrades = {};
+                    gameState.energyPerSecond = 0;
+                    clickValue = calculateClickValue();
+                    
+                    // Update UI
+                    updateUI();
+                    renderUpgrades();
+                    
+                    showNotification(`Престиж ${gameState.prestige} достигнут! Получено ${1 + Math.floor(gameState.prestige / 5)} очков престижа.`);
+                }
+            } else {
+                showNotification(`Для престижа нужно накопить ${formatNumber(prestigeRequirement)} энергии. У вас: ${formatNumber(gameState.totalEnergyEarned)}`);
+            }
+        }
+
+        // Game Loop
+        function startGameLoop() {
+            function gameLoop() {
+                const now = Date.now();
+                
+                // Add passive energy
+                if (gameState.energyPerSecond > 0) {
+                    const deltaTime = (now - gameState.lastSave) / 1000;
+                    const energyGained = gameState.energyPerSecond * deltaTime;
+                    gameState.energy += energyGained;
+                    gameState.totalEnergyEarned += energyGained;
+                }
+                
+                gameState.lastSave = now;
+                updateUI();
+                
+                requestAnimationFrame(gameLoop);
+            }
+            
+            gameLoop();
+        }
+
+        // CPS Counter
+        function startCpsCounter() {
+            cpsUpdateInterval = setInterval(() => {
+                const cps = clicksInLastSecond;
+                clicksInLastSecond = 0;
+                clicksPerSecondElement.textContent = cps;
+            }, 1000);
+        }
+
+        // Update UI
+        function updateUI() {
+            // Format numbers with appropriate suffixes
+            energyElement.textContent = formatNumber(gameState.energy);
+            energyPerSecondElement.textContent = formatNumber(gameState.energyPerSecond) + '/сек';
+            levelElement.textContent = gameState.level;
+            clickValueElement.textContent = formatNumber(clickValue);
+            totalCpsElement.textContent = `Общая энергия/сек: ${formatNumber(gameState.energyPerSecond + (clickValue * clicksInLastSecond))}`;
+            
+            // Update prestige button
+            prestigeButton.innerHTML = `<i class="fas fa-star"></i> Престиж (${gameState.prestige})`;
+        }
+
+        // Render Upgrades
+        function renderUpgrades() {
+            upgradesContainer.innerHTML = '';
+            
+            upgradesData.forEach(upgrade => {
+                const currentLevel = gameState.upgrades[upgrade.id] || 0;
+                const cost = Math.floor(upgrade.baseCost * Math.pow(upgrade.costMultiplier, currentLevel));
+                const canAfford = gameState.energy >= cost;
+                const requirementsMet = !upgrade.requires || (gameState.upgrades[upgrade.requires] && gameState.upgrades[upgrade.requires] > 0);
+                
+                const upgradeCard = document.createElement('div');
+                upgradeCard.className = `upgrade-card ${currentLevel > 0 ? 'unlocked' : 'locked'}`;
+                
+                let description = upgrade.description;
+                if (upgrade.type === 'passive') {
+                    const totalValue = upgrade.baseValue * currentLevel * passiveMultiplier * (1 + gameState.prestige * 0.1);
+                    description += `<br>Текущий бонус: +${formatNumber(totalValue)}/сек`;
+                } else if (upgrade.type === 'click') {
+                    const totalValue = upgrade.baseValue * currentLevel * clickMultiplier;
+                    description += `<br>Текущий бонус: +${formatNumber(totalValue)} за клик`;
+                }
+                
+                upgradeCard.innerHTML = `
+                    <div class="upgrade-header">
+                        <div class="upgrade-name"><i class="fas ${upgrade.icon}"></i> ${upgrade.name}</div>
+                        <div class="upgrade-level">Ур. ${currentLevel}</div>
+                    </div>
+                    <div class="upgrade-description">${description}</div>
+                    <div class="upgrade-cost">
+                        <div class="cost-amount"><i class="fas fa-coins"></i> ${formatNumber(cost)}</div>
+                        <button class="buy-button" ${!canAfford || !requirementsMet ? 'disabled' : ''}>
+                            ${canAfford && requirementsMet ? 'Купить' : 'Недоступно'}
+                        </button>
+                    </div>
+                `;
+                
+                const buyButton = upgradeCard.querySelector('.buy-button');
+                if (buyButton) {
+                    buyButton.addEventListener('click', () => buyUpgrade(upgrade.id));
+                }
+                
+                upgradesContainer.appendChild(upgradeCard);
+            });
+        }
+
+        // Render Achievements
+        function renderAchievements() {
+            achievementsContainer.innerHTML = '';
+            
+            achievementsData.forEach(achievement => {
+                const unlocked = gameState.achievements[achievement.id] || false;
+                
+                const achievementCard = document.createElement('div');
+                achievementCard.className = `achievement-card ${unlocked ? 'unlocked' : ''}`;
+                
+                achievementCard.innerHTML = `
+                    <div class="achievement-icon"><i class="fas ${achievement.icon}"></i></div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                `;
+                
+                achievementsContainer.appendChild(achievementCard);
+            });
+        }
+
+        // Generate Particles
+        function generateParticles() {
+            for (let i = 0; i < 50; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 5 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            const x = Math.random() * 100;
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 20;
+            
+            particle.style.left = `${x}vw`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+            
+            // Random color
+            const colors = ['#00f7ff', '#00ffaa', '#ff00aa', '#ffaa00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.background = color;
+            
+            particlesContainer.appendChild(particle);
+            particles.push(particle);
+            
+            // Remove particle after animation completes and create new one
+            setTimeout(() => {
+                particle.remove();
+                particles = particles.filter(p => p !== particle);
+                createParticle();
+            }, (duration + delay) * 1000);
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'save-notification';
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '1000';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 3000);
+        }
+
+        // Save Game
+        function saveGame() {
+            const saveData = {
+                ...gameState,
+                lastSave: Date.now()
+            };
+            
+            localStorage.setItem('spaceClickerSave', JSON.stringify(saveData));
+        }
+
+        function saveGameWithNotification() {
+            saveGame();
+            showNotification('Игра сохранена!');
+        }
+
+        // Load Game
+        function loadGame() {
+            const saveData = localStorage.getItem('spaceClickerSave');
+            
+            if (saveData) {
+                const loadedData = JSON.parse(saveData);
+                
+                // Merge loaded data with current game state
+                Object.assign(gameState, loadedData);
+                
+                // Recalculate derived values
+                clickValue = calculateClickValue();
+                gameState.energyPerSecond = calculateEnergyPerSecond();
+                
+                console.log('Игра загружена');
+            }
+        }
+
+        function loadGameWithNotification() {
+            loadGame();
+            updateUI();
+            renderUpgrades();
+            renderAchievements();
+            showNotification('Игра загружена!');
+        }
+
+        // Reset Game
+        function resetGame() {
+            if (confirm('Вы уверены? Это удалит весь ваш прогресс.')) {
+                localStorage.removeItem('spaceClickerSave');
+                
+                // Reset game state
+                Object.assign(gameState, {
+                    energy: 0,
+                    energyPerSecond: 0,
+                    totalClicks: 0,
+                    totalEnergyEarned: 0,
+                    level: 1,
+                    experience: 0,
+                    upgrades: {},
+                    achievements: {},
+                    lastSave: Date.now(),
+                    prestige: 0,
+                    prestigePoints: 0
+                });
+                
+                clickValue = calculateClickValue();
+                
+                updateUI();
+                renderUpgrades();
+                renderAchievements();
+                
+                showNotification('Игра сброшена!');
+            }
+        }
+
+        // Format Number
+        function formatNumber(num) {
+            if (num >= 1e12) {
+                return (num / 1e12).toFixed(2) + 'T';
+            }
+            if (num >= 1e9) {
+                return (num / 1e9).toFixed(2) + 'B';
+            }
+            if (num >= 1e6) {
+                return (num / 1e6).toFixed(2) + 'M';
+            }
+            if (num >= 1e3) {
+                return (num / 1e3).toFixed(2) + 'K';
+            }
+            return num.toFixed(1);
+        }
+
+        // Initialize the game when page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
